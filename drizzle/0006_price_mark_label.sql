@@ -1,0 +1,1 @@
+ALTER TABLE `price_marks` ADD `label` text DEFAULT '' NOT NULL;

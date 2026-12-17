@@ -1,0 +1,4 @@
+# Cloudflare 가 Worker 를 거치지 않고 바로 내주는 정적 자산·SPA 응답에도 붙인다.
+# (Worker 를 거치는 응답은 src/worker/index.ts 가 붙인다)
+/*
+  X-Robots-Tag: noindex

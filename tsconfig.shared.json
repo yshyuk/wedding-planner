@@ -1,0 +1,21 @@
+{
+  // Node 가 직접 실행하는 코드: 타입만 지우면 돌아가는 문법만 허용하고, 상대 경로 + .ts 확장자로 import 한다.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": ["node"]
+  },
+  "include": ["src/shared"],
+  "exclude": ["src/**/*.test.ts"]
+}

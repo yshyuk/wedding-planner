@@ -1,0 +1,1 @@
+ALTER TABLE `price_marks` ADD `unit` text;

@@ -1,0 +1,8 @@
+# 로컬 개발용 비밀값. 이 파일을 .dev.vars 로 복사해 채운다(.dev.vars 는 git 제외).
+# 운영은 `wrangler secret put <이름>` 으로 넣는다.
+AUTH_SECRET=
+USER1_NAME=
+USER1_PASSWORD=
+USER2_NAME=
+USER2_PASSWORD=
+RESEARCHER_TOKEN=

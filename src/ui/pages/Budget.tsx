@@ -89,10 +89,10 @@ export default function Budget() {
   const editorOf = new Map(data.stages.map((s) => [s.key, s]));
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-xl font-semibold">예산</h1>
+    <div className="planner-entry space-y-6">
+      <h1 className="text-2xl font-semibold tracking-tight">결혼 예산</h1>
 
-      <section className="space-y-2 rounded-xl bg-white p-4 ring-1 ring-stone-200">
+      <section className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
         <p className="text-sm">
           전체 예산{' '}
           {stale ? (
@@ -105,9 +105,22 @@ export default function Budget() {
               </Link>
             </>
           ) : (
-            <span className="font-semibold">{formatManwon(budget.totalBudgetKrw)}</span>
+            <span className="ml-2 text-xl font-semibold text-teal-900">{formatManwon(budget.totalBudgetKrw)}</span>
           )}
         </p>
+        {!stale && (
+          <>
+            {budget.totalBudgetKrw !== null && budget.totalBudgetKrw > 0 && budget.total.allocatedKrw !== null && (
+              <div>
+                <p className="mb-2 text-sm text-stone-600">전체 예산 중 {formatManwon(budget.total.allocatedKrw)} 배분</p>
+                <div className="meter budget-meter" aria-hidden>
+                  <div className={overNote ? 'excess' : ''} style={{ width: `${Math.min(100, 100 * budget.total.allocatedKrw / budget.totalBudgetKrw)}%` }} />
+                </div>
+              </div>
+            )}
+            <BudgetFigures row={budget.total} />
+          </>
+        )}
         {!stale && overNote && <p className="text-sm text-red-700">{overNote}</p>}
         {!stale && showFill && !confirmFill && (
           <button type="button" disabled={locked} onClick={() => setConfirmFill(true)} className={buttonClass('secondary')}>
@@ -143,7 +156,7 @@ export default function Budget() {
       )}
       {error && <ErrorText>{error}</ErrorText>}
 
-      <ul className="space-y-3">
+      <ul className="grid gap-3 lg:grid-cols-2 lg:items-start">
         {budget.stages.map((row) => {
           const editor = editorOf.get(row.key);
           return (
@@ -186,10 +199,6 @@ export default function Budget() {
             </li>
           );
         })}
-        <li className="space-y-3 rounded-xl bg-stone-100 p-4">
-          <p className="font-semibold">합계</p>
-          {stale ? <p className="text-sm text-stone-500">{BUDGET_STALE_TEXT}</p> : <BudgetFigures row={budget.total} />}
-        </li>
       </ul>
     </div>
   );

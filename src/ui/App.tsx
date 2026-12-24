@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { Link, Route, Routes, useLocation, useParams } from 'react-router';
 import { clsx } from 'clsx';
 import { ListChecks, Settings as SettingsIcon, Wallet } from 'lucide-react';
@@ -16,8 +17,8 @@ const TABS = [
 function TabBar() {
   const { pathname } = useLocation();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <ul className="mx-auto flex max-w-md">
+    <nav aria-label="결혼 준비" className="planner-nav fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <ul className="mx-auto flex max-w-xl">
         {TABS.map(({ to, label, icon: Icon, match }) => {
           const active = match(pathname);
           return (
@@ -60,9 +61,18 @@ function NotFound() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  const overview = pathname === '/' || pathname === '/budget';
   return (
     <>
-      <main className="mx-auto max-w-md px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+      <main className={clsx(
+        'mx-auto max-w-xl px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))]',
+        overview && 'lg:max-w-5xl lg:pt-10',
+      )}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/stage/:key" element={<StageRoute />} />

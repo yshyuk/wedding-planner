@@ -64,12 +64,13 @@ export function SafeLink({ href, children, className }: { href: string; children
 }
 
 // 완료 표시. 누르는 곳은 44px 정사각형, 보이는 상자는 그 안에 작게.
-export function DoneToggle({ done, label, onToggle }: { done: boolean; label: string; onToggle: () => void }) {
+export function DoneToggle({ done, label, onToggle, disabled }: { disabled?: boolean; done: boolean; label: string; onToggle: () => void }) {
   return (
     <button
       type="button"
       role="checkbox"
       aria-checked={done}
+      disabled={disabled}
       aria-label={label}
       onClick={onToggle}
       className="flex size-11 shrink-0 items-center justify-center"
